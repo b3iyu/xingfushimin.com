@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>幸福市民 - 官方网站</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Microsoft YaHei", sans-serif;
+            background: #1a2332;
+            color: #e0e6ed;
+            line-height: 1.6;
+        }
+
+        /* 顶部导航 */
+        .nav {
+            background: #0f172a;
+            border-bottom: 1px solid #2d3a4f;
+            padding: 0 40px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 65px;
+        }
+
+        .logo {
+            display:flex;
+            align-items:center;
+            gap:10px;
+        }
+
+        .logo img {
+            height: 32px;
+            display:block;
+        }
+
+        .logo span {
+            color:#ffffff;
+            font-size:18px;
+            font-weight:500;
+        }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-menu a {
+            color: #94a3b8;
+            text-decoration: none;
+            font-size: 15px;
+            cursor: pointer;
+            padding: 5px 0;
+            transition: color 0.2s;
+        }
+
+        .nav-menu a:hover,
+        .nav-menu a.active {
+            color: #f1f5f9;
+        }
+
+        .home-btn {
+            background: transparent;
+            color: #94a3b8;
+            border: 1px solid #334155;
+            padding: 7px 16px;
+            border-radius: 6px;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .home-btn:hover {
+            border-color: #475569;
+            color: #e2e8f0;
+        }
+
+        /* 页面容器 */
+        .page {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 50px 20px;
+            display: none;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        /* ===== 首页 ===== */
+        .hero {
+            text-align: center;
+            padding: 80px 30px 60px;
+            margin-bottom: 50px;
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            font-weight: 500;
+            margin-bottom: 15px;
+            color: #f1f5f9;
+        }
+
+        .hero p {
+            font-size: 18px;
+            color: #94a3b8;
+            margin-bottom: 35px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 12px 30px;
+            border-radius: 6px;
+            font-size: 15px;
+            cursor: pointer;
+            border: none;
+            text-decoration: none;
+            transition: all 0.2s;
+        }
+
+        .btn-primary {
+            background: #3b82f6;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #2563eb;
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 1px solid #475569;
+            color: #cbd5e1;
+        }
+
+        .btn-outline:hover {
+            border-color: #64748b;
+            color: #f1f5f9;
+        }
+
+        /* 首页介绍模块 */
+        .intro-section {
+            background: #1e293b;
+            border: 1px solid #334155;
+            border-radius: 10px;
+            padding: 40px;
+        }
+
+        .intro-section h2 {
+            font-size: 24px;
+            font-weight: 500;
+            margin-bottom: 30px;
+            text-align: center;
+            color: #f1f5f9;
+        }
+
+        .intro-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .intro-card {
+            padding: 25px;
+            border: 1px solid #334155;
+            border-radius: 8px;
+            transition: border-color 0.2s;
+        }
+
+        .intro-card:hover {
+            border-color: #475569;
+        }
+
+        .intro-icon {
+            font-size: 24px;
+            margin-bottom: 12px;
+        }
+
+        .intro-card h3 {
+            font-size: 17px;
+            font-weight: 500;
+            margin-bottom: 8px;
+            color: #f1f5f9;
+        }
+
+        .intro-card p {
+            color: #94a3b8;
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        /* ===== 通用页面样式 ===== */
+        .standard-page {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .page-title {
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .page-title h2 {
+            font-size: 28px;
+            font-weight: 500;
+            color: #f1f5f9;
+            margin-bottom: 8px;
+        }
+
+        .page-title p {
+            color: #94a3b8;
+        }
+
+        .content-card {
+            background: #1e293b;
+            border: 1px solid #334155;
+            border-radius: 10px;
+            padding: 40px;
+            text-align: center;
+        }
+
+        .item-row {
+            margin-bottom: 25px;
+            padding-bottom: 25px;
+            border-bottom: 1px solid #334155;
+        }
+
+        .item-row:last-child {
+            margin-bottom: 0;
+            padding-bottom: 0;
+            border-bottom: none;
+        }
+
+        .item-label {
+            font-size: 14px;
+            color: #64748b;
+            margin-bottom: 6px;
+        }
+
+        .item-value {
+            font-size: 32px;
+            font-weight: 500;
+            font-family: "Courier New", monospace;
+            color: #e2e8f0;
+            letter-spacing: 1px;
+            margin-bottom: 4px;
+        }
+
+        .item-meta {
+            font-size: 13px;
+            color: #94a3b8;
+            margin-bottom: 15px;
+        }
+
+        .item-btn {
+            width: 100%;
+            max-width: 200px;
+            padding: 10px;
+            background: transparent;
+            border: 1px solid #475569;
+            color: #cbd5e1;
+            border-radius: 6px;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.2s;
+            margin: 0 auto;
+        }
+
+        .item-btn:hover {
+            border-color: #64748b;
+            color: #f1f5f9;
+        }
+
+        /* 黄色下载按钮 */
+        .download-btn-yellow {
+            background: #f59e0b;
+            border-color: #f59e0b;
+            color: #1a2332;
+            font-weight: 500;
+        }
+
+        .download-btn-yellow:hover {
+            background: #d97706;
+            border-color: #d97706;
+            color: #1a2332;
+        }
+
+        .status-tag {
+            display: inline-block;
+            padding: 5px 14px;
+            background: rgba(16, 185, 129, 0.1);
+            color: #10b981;
+            border-radius: 20px;
+            font-size: 13px;
+            margin-top: 8px;
+        }
+
+        /* ===== 个人主页 ===== */
+        .home-info {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .home-avatar {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #8b5cf6, #3b82f6);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+        }
+
+        .home-name {
+            font-size: 24px;
+            font-weight: 500;
+            color: #f1f5f9;
+        }
+
+        .home-desc {
+            color: #94a3b8;
+            font-size: 14px;
+            max-width: 400px;
+        }
+
+        /* ===== 下载方式选择弹窗 ===== */
+        .modal-mask {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            z-index: 200;
+            display: none;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-mask.show {
+            display: flex;
+        }
+
+        .select-modal {
+            background: #1e293b;
+            border: 1px solid #334155;
+            border-radius: 10px;
+            width: 90%;
+            max-width: 400px;
+            text-align: center;
+        }
+
+        .modal-header {
+            padding: 18px 25px;
+            border-bottom: 1px solid #334155;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-header h3 {
+            font-size: 18px;
+            font-weight: 500;
+            color: #f1f5f9;
+        }
+
+        .close-btn {
+            background: none;
+            border: none;
+            color: #64748b;
+            font-size: 22px;
+            cursor: pointer;
+            line-height: 1;
+        }
+
+        .close-btn:hover {
+            color: #e2e8f0;
+        }
+
+        .modal-body {
+            padding: 25px;
+        }
+
+        .modal-body p {
+            color: #94a3b8;
+            margin-bottom: 20px;
+        }
+
+        .select-buttons {
+            display: flex;
+            gap: 12px;
+        }
+
+        .select-buttons button {
+            flex: 1;
+            padding: 12px;
+            border-radius: 6px;
+            font-size: 14px;
+            cursor: pointer;
+            border: none;
+            transition: opacity 0.2s;
+        }
+
+        .btn-fast {
+            background: #f59e0b;
+            color: #1a2332;
+            font-weight: 500;
+        }
+
+        .btn-fast:hover {
+            opacity: 0.9;
+        }
+
+        .btn-normal {
+            background: transparent;
+            border: 1px solid #475569;
+            color: #cbd5e1;
+        }
+
+        .btn-normal:hover {
+            border-color: #64748b;
+            color: #f1f5f9;
+        }
+
+        /* 页脚 */
+        .footer {
+            text-align: center;
+            padding: 30px 20px;
+            color: #64748b;
+            font-size: 13px;
+            border-top: 1px solid #334155;
+            margin-top: 40px;
+        }
+
+        /* 手机适配 */
+        @media (max-width: 768px) {
+            .nav-inner {
+                flex-wrap: wrap;
+                height: auto;
+                padding: 12px 0;
+                gap: 10px;
+                justify-content: center;
+            }
+
+            .nav-right {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 20px;
+            }
+            
+            .hero h1 {
+                font-size: 32px;
+            }
+
+            .intro-section {
+                padding: 25px;
+            }
+
+            .content-card {
+                padding: 25px;
+                text-align: center;
+            }
+
+            .item-value {
+                font-size: 24px;
+            }
+
+            .item-btn {
+                max-width: 100%;
+            }
+
+            .home-info {
+                align-items: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 顶部导航 -->
+    <div class="nav">
+        <div class="nav-inner">
+            <div class="logo">
+                <img src="xfsm.png" alt="幸福市民">
+                <span>幸福市民</span>
+            </div>
+            
+            <div class="nav-right">
+                <div class="nav-menu">
+                    <a class="active" onclick="switchPage('home')">首页</a>
+                    <a onclick="switchPage('server')">服务器</a>
+                    <a onclick="switchPage('download')">下载</a>
+                </div>
+                <button class="home-btn" onclick="switchPage('profile')">主页</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== 首页 ===== -->
+    <div class="page active" id="page-home">
+        <div class="hero">
+            <h1>欢迎来到幸福市民</h1>
+            <p>沉浸式城市轨道交通模拟世界 · 打造属于你的幸福都市</p>
+            <div class="hero-buttons">
+                <button class="btn btn-primary" onclick="switchPage('download')">立即下载</button>
+                <button class="btn btn-outline" onclick="switchPage('server')">查看服务器</button>
+            </div>
+        </div>
+
+        <div class="intro-section">
+            <h2>项目特色</h2>
+            <div class="intro-grid">
+                <div class="intro-card">
+                    <div class="intro-icon">🚇</div>
+                    <h3>真实轨道交通系统</h3>
+                    <p>还原真实地铁运营线路，包含多条线路换乘、报站系统、时刻表运行，体验最真实的城市轨道交通驾驶与乘坐体验。</p>
+                </div>
+                
+                <div class="intro-card">
+                    <div class="intro-icon">🏙️</div>
+                    <h3>庞大城市地图</h3>
+                    <p>精心打造的幸福市全景地图，涵盖商业区、住宅区、工业区、自然景区等多元区域，城市细节丰富逼真。</p>
+                </div>
+                
+                <div class="intro-card">
+                    <div class="intro-icon">👥</div>
+                    <h3>多人联机互动</h3>
+                    <p>支持多人同时在线，与好友一起驾驶列车、建设城市、探索地图，共同体验沉浸式的城市模拟生活。</p>
+                </div>
+                
+                <div class="intro-card">
+                    <div class="intro-icon">📦</div>
+                    <h3>完整整合包</h3>
+                    <p>一键安装整合包，包含所有必备模组、材质包和配置文件，无需繁琐设置，下载即可进入幸福市世界。</p>
+                </div>
+                
+                <div class="intro-card">
+                    <div class="intro-icon">📱</div>
+                    <h3>多端支持</h3>
+                    <p>同时支持电脑端与安卓移动端，数据互通，随时随地都能进入幸福市，继续你的城市建设之旅。</p>
+                </div>
+                
+                <div class="intro-card">
+                    <div class="intro-icon">🔧</div>
+                    <h3>持续更新</h3>
+                    <p>项目长期维护更新，不断扩展新线路、新区域、新玩法，关注官方抖音获取第一手更新资讯。</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== 服务器页面 ===== -->
+    <div class="page" id="page-server">
+        <div class="standard-page">
+            <div class="page-title">
+                <h2>🖥️ 服务器信息</h2>
+                <p>官方服务器地址与状态</p>
+            </div>
+            
+            <div class="content-card">
+                <div class="item-row">
+                    <div class="item-label">服务器地址</div>
+                    <div class="item-value">无</div>
+                </div>
+                
+                <div class="item-row">
+                    <div class="item-label">服务器端口</div>
+                    <div class="item-value">无</div>
+                    <div class="status-tag">待开放</div>
+                </div>
+                
+                <button class="item-btn" onclick="copyServer()">复制服务器地址</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== 下载页面 ===== -->
+    <div class="page" id="page-download">
+        <div class="standard-page">
+            <div class="page-title">
+                <h2>📦 下载中心</h2>
+                <p>获取最新版本的客户端与服务端文件</p>
+            </div>
+            
+            <div class="content-card">
+                <div class="item-row">
+                    <div class="item-label">服务器整合包</div>
+                    <div class="item-value">幸福市民服务端</div>
+                    <div class="item-meta">包含完整服务端文件与配置</div>
+                    <button class="item-btn download-btn-yellow" onclick="showSelect('pack')">下载整合包</button>
+                </div>
+                
+                <div class="item-row">
+                    <div class="item-label">幸福市民APP（安卓版）</div>
+                    <div class="item-value">v1.0</div>
+                    <div class="item-meta">更新时间：2025年7月20日</div>
+                    <button class="item-btn download-btn-yellow" onclick="showSelect('apk')">下载APP</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== 个人主页 ===== -->
+    <div class="page" id="page-profile">
+        <div class="standard-page">
+            <div class="page-title">
+                <h2>👤 主页</h2>
+                <p>项目开发者与联系方式</p>
+            </div>
+            
+            <div class="content-card">
+                <div class="home-info">
+                    <div class="home-avatar">🏠</div>
+                    <div class="home-name">MTR_幸福市</div>
+                    <div class="home-desc">
+                        幸福市民项目开发者，专注于城市轨道交通模拟内容创作。
+                    </div>
+                </div>
+                
+                <div class="item-row">
+                    <div class="item-label">抖音主页</div>
+                    <div class="item-value" style="font-size: 18px;">MTR_幸福市</div>
+                </div>
+                
+                <button class="item-btn" onclick="goHomeDouyin()">前往抖音主页</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== 下载方式选择弹窗 ===== -->
+    <div class="modal-mask" id="select-modal">
+        <div class="select-modal">
+            <div class="modal-header">
+                <h3>选择下载方式</h3>
+                <button class="close-btn" onclick="closeSelect()">×</button>
+            </div>
+            <div class="modal-body">
+                <p>请选择下载通道</p>
+                <div class="select-buttons">
+                    <button class="btn-fast" onclick="fastDownload()">⚡ 快速下载</button>
+                    <button class="btn-normal" onclick="normalDownload()">普通下载</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 页脚 -->
+    <div class="footer">
+        <p>© 2026 幸福市民官方网站 · 幸福市轨道交通运营管理中心</p>
+    </div>
+
+    <script>
+        // 当前下载类型
+        var currentDownloadType = '';
+
+        // 切换页面
+        function switchPage(name) {
+            document.querySelectorAll('.page').forEach(function(p) {
+                p.classList.remove('active');
+            });
+            document.getElementById('page-' + name).classList.add('active');
+            
+            document.querySelectorAll('.nav-menu a').forEach(function(a) {
+                a.classList.remove('active');
+            });
+            
+            // 导航菜单高亮
+            var menuMap = {
+                'home': 0,
+                'server': 1,
+                'download': 2
+            };
+            if (menuMap[name] !== undefined) {
+                document.querySelectorAll('.nav-menu a')[menuMap[name]].classList.add('active');
+            }
+            
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // 显示下载方式选择
+        function showSelect(type) {
+            currentDownloadType = type;
+            document.getElementById('select-modal').classList.add('show');
+        }
+
+        // 关闭选择弹窗
+        function closeSelect() {
+            document.getElementById('select-modal').classList.remove('show');
+        }
+
+        // 快速下载
+        function fastDownload() {
+            closeSelect();
+            alert('【快速下载通道】\n\n请加入QQ群获取资源：\n\nQQ群号：111111');
+        }
+
+        // 普通下载
+        function normalDownload() {
+            closeSelect();
+            alert('请使用快速下载\n普通下载暂时无法使用');
+        }
+
+        // 复制服务器地址
+        function copyServer() {
+            var addr = "无";
+            var textArea = document.createElement("textarea");
+            textArea.value = addr;
+            document.body.appendChild(textArea);
+            textArea.select();
+            document.execCommand("copy");
+            document.body.removeChild(textArea);
+            alert("已复制：" + addr);
+        }
+
+        // 跳转主页抖音
+        function goHomeDouyin() {
+            window.open("https://www.douyin.com/user/MS4wLjABAAAAs0nNv0DEPISz7ewh0nI6jzhLcSzILPLA5fs9dykp64E?from_tab_name=main", "_blank");
+        }
+
+        // 点击遮罩关闭弹窗
+        document.getElementById('select-modal').addEventListener('click', function(e) {
+            if (e.target === this) closeSelect();
+        });
+    </script>
+
+</body>
+</html>
